@@ -1,0 +1,320 @@
+﻿<!DOCTYPE html>
+<html>
+	<head>
+		<title>Dino Island The Four Crystals</title>
+		<meta name="viewport" content="width=device-width, initial-scale=0.55">
+		<style>
+body {
+  background: #24282f;                                /* main background color in case of no image */
+  font-family: 'Arial';                               /* font arial which should be readable */
+  Height:100%;                                        /* set width to 100% also needed for background */
+  margin:0px;                                         /* hide any margins */
+  background-size: cover;                             /* size background image without distortion along width and height */
+  background-repeat: no-repeat;                       /* no background repeat */
+  Background-attachment:fixed;                        /* needed to make background image behave properly */
+  overflow-y:hidden;                                  /* no normal overflow, only our containers (details & description) will overflow or have scrollbar * /
+}
+ 
+html {
+  height:100%;                                        /* need to set this to 100% to make the background behave propertly */
+}
+
+.title h2 {
+  padding-left: 25px;                                 /* left padding */
+  color: #ccc;                                        /* text color */
+  margin: 0;                                          /* no margins */
+  background-color: black;                            /* black background */
+  vertical-align: middle;                             /* align vertical middle */
+}
+
+.title img {
+	vertical-align: middle;                           /* images in title aligned vertical middle */
+}
+
+.title {
+	width: 100%;                                      /* title container width 100% */
+	grid-column: 1 / span 3;                          /* column 1 but spans 3 */
+    grid-row: 1;                                      /* row 1 */
+
+}
+.cards {                                              /* empty not used here */
+}
+
+.card {
+	display: grid;                                    /* container which is the grid */
+	grid-template-columns: min-content;               /* size columns to minimum content */
+	grid-template-rows: min-content min-content;      /* size rows to minimum content */
+	height: 100vh;                                    /* 100% viewport height */
+}
+
+.detailstitle{
+  grid-column: 1;                                     /* 1st column */
+  grid-row: 2;                                        /* 2nd row */
+  width: 350px;                                       /* fixed width set to same size as details */
+  padding-left: 10px;                                 /* some padding left */
+  padding-right: 10px;                                /* some padding right */
+}
+
+.details {
+  padding-left: 10px;                                 /* some padding left */
+  padding-right: 10px;                                /* some padding right */
+  color: #ccc;
+  grid-column: 1;                                      /* 1st column */
+  grid-row: 3;                                         /* 3rd row of grid */
+  width: 350px;                                        /* fixed width of details */
+  overflow-y: auto;                                     /* add vertical scrollbar if needed */
+  overflow-x:hidden;                                   /* don't overflow on x axis (no horz scrollbar) */
+ }
+ 
+.detailstitle h3,
+.descriptiontitle h3 {
+	border-bottom: 1px solid #ccc;                     /* titles of description details should have line under it */
+	padding: 5px;                                      /* add some padding */
+	color: #ccc;                                       /* text color of the titles */
+}
+
+.detailstable th, td {
+  border: 0px;                                         /* no borders on td, th elements */
+  color: #ccc;                                         /* details table text color */
+}
+
+.detailstable td {
+  text-align: left;                                    /* align text left */
+  vertical-align: top;                                 /* align top */
+}
+
+.detailstable {
+  width: 100%;                                         /* set to full width of details */
+  padding: 5px;                                        /* add some padding */
+}
+
+.details img {
+	max-width: 100%;                                   /* make sure images don't overflow in width on details */
+}
+
+.descriptiontitle {
+	grid-column: 2;                                    /* column 2 of grid */
+	grid-row: 2;                                       /* row 2 of grid */
+	padding-left: 10px;                                /* some padding left */
+	padding-right: 10px;                               /* some padding right */
+}
+
+
+.description {
+	color: #ccc;                                       /* text color */
+	grid-column: 2;                                    /* 2nd column of grid */
+	grid-row: 3;                                       /* 3rd row of grid */
+	overflow-y: auto;                                  /* overflow-y automatic (for adding scrollbar) */
+	overflow-x:hidden;                                 /* prevent horizontal scrollbar */
+	padding-left: 10px;                                /* some padding left */
+	padding-right: 10px;                               /* some padding right */
+}
+
+.description img {
+	max-width: 100%;                                   /* make sure images don't overflow in width to prevent scrollbars */
+}
+
+
+.MenuButton {
+  border: none;                                        /* Remove borders */
+  outline: none;                                       /* Remove outline */
+  background-color: #888;                              /* Set a background color */
+  color: #000;                                         /* Text color */
+  padding: 5px;                                        /* Some padding */
+  border-radius: 4px;                                  /* Rounded corners, border */
+  font-size: 20px;                                     /* Increase font size */
+  cursor:pointer;                                         /* Add a mouse pointer on hover */
+  margin-right: 20px;                                  /* to have some space on right side before next element */
+  -webkit-appearance: button;
+  -moz-appearance: button;
+  appearance: button;
+  text-decoration: none;
+}
+
+.MenuButton:hover {
+  background-color: #777;                              /* Add a dark-grey background on hover */
+  color: #CCC;                                         /* Text color */
+}
+
+a {
+ text-decoration: none;                                /* no text underline in links */
+}
+a:link {
+  color: #CCC;                                         /* unvisited link color */
+}
+a:visited {
+  color: #CCC;                                         /* visited link color */
+}
+a:hover {
+  color: #EEE;                                         /* mouse over link color */
+  text-decoration: underline;                          /* add text underline in links when mouse over */
+}
+a:active {
+  color: #CCC;                                         /* selected link color */
+}
+
+                                                       /* scrollbars W3C standard that is currently Firefox-only */
+* {
+  scrollbar-width: thin;                               /* small width */
+  scrollbar-color: #888 transparent;                   /* trackbar color + transparant background */
+}
+
+                                                       /* scrollbars on Chrome/Edge/Safari */
+*::-webkit-scrollbar {
+  width: 12px;                                         /* small width */
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;                             /* background color track */
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #AAA;                              /* background */
+  border-radius: 20px;                                 /* rounded corner, border */
+  border: 3px solid #888;                              /* add the border */
+}
+
+		</style>
+	</head>
+	<body style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.52), rgba(0,0,0,0.73)), url('26e41ef7-8593-4a51-b2fc-49c54dc5650c/9b5e2ee0-3a78-4c53-8386-cc3af1e9b62b.jpg');">
+		<div class="cards">
+			<div class="card">
+				<div class="title">
+					<h2><button onclick="window.history.back()" class="MenuButton">Back</button><img Height="48" class="lozad" data-src="26e41ef7-8593-4a51-b2fc-49c54dc5650c/8a960669-8271-420b-ae5c-21b2065e58c5.png"/> Dino Island The Four Crystals</h2>
+				</div>
+				<div class="detailstitle">
+				<H3>Details</H3>
+				</div>
+				<div class="details">
+					<div style="overflow: auto;">
+						<TABLE class="detailstable">
+							<col style="width:50%" />
+							<col style="width:50%" />
+							<TR>
+								<TD style="text-align:center" Colspan="2"><img Height="175" class="lozad" data-src="26e41ef7-8593-4a51-b2fc-49c54dc5650c/32556721-18d5-4034-b5d6-309fce0615fd.png"/></TD>
+							</TR>
+							<TR>
+								<TD>Playtime</TD>
+								<TD>Not Played</TD>
+							</TR>
+							<TR>
+								<TD>Last Activity</TD>
+								<TD><a href="default%20combobox%20quicklinks_lastactivity_descending_name_ascending.html#quicklink-Never">Never</a> </TD>
+							</TR>
+							<TR>
+								<TD>Added</TD>
+								<TD><a href="default%20combobox%20quicklinks_added_descending_name_ascending.html#quicklink-12/13/2026">12/13/2026</a> 11:24:31</TD>
+							</TR>
+							<TR>
+								<TD>Modified</TD>
+								<TD><a href="default%20combobox%20quicklinks_modified_descending_name_ascending.html#quicklink-12/13/2026">12/13/2026</a> 11:32:18</TD>
+							</TR>
+							<TR>
+								<TD>Completion Status</TD>
+								<TD><a href="index.html#quicklink-Not Played">Not Played</a></TD>
+							</TR>
+							<TR>
+								<TD>Library</TD>
+								<TD><a href="default_library_ascending_name_ascending.html#quicklink-Itch.io">Itch.io</a></TD>
+							</TR>
+							<TR>
+								<TD>Source</TD>
+								<TD><a href="default_source_ascending_name_ascending.html#quicklink-itch.io">itch.io</a></TD>
+							</TR>
+							<TR>
+								<TD>Platform</TD>
+								<TD><a href="default_platform_ascending_name_ascending.html#quicklink-PC (Windows)">PC (Windows)</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Release Date</TD>
+								<TD><a href="default%20combobox%20quicklinks_releasedate_descending_name_ascending.html#quicklink-10/18/2020">10/18/2020</a> </TD>
+							</TR>
+							<TR>
+								<TD>Community Score</TD>
+								<TD><a href="default%20combobox%20quicklinks_communityscore_descending_name_ascending.html#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>Critic Score</TD>
+								<TD><a href="default%20combobox%20quicklinks_criticscore_descending_name_ascending.html#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>User Score</TD>
+								<TD><a href="#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>Genre</TD>
+								<TD><a href="default%20combobox%20quicklinks_genre_ascending_name_ascending.html#quicklink-Adventure">Adventure</a><br/><a href="default%20combobox%20quicklinks_genre_ascending_name_ascending.html#quicklink-Arcade">Arcade</a><br/><a href="default%20combobox%20quicklinks_genre_ascending_name_ascending.html#quicklink-Platform">Platform</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Developer</TD>
+								<TD><a href="default%20combobox%20quicklinks_developer_ascending_name_ascending.html#quicklink-felipehunter">felipehunter</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Publisher</TD>
+								<TD></TD>
+							</TR>
+							<TR>
+								<TD>Feature</TD>
+								<TD><a href="default%20combobox%20quicklinks_feature_ascending_name_ascending.html#quicklink-Single-Player">Single-Player</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Links</TD>
+								<TD><a href="https://felipehunter.itch.io/dino-island-the-four-crystals" target="_blank">Store Page</a><br/><a href="http://pcgamingwiki.com/w/index.php?search=Dino Island The Four Crystals" target="_blank">PCGamingWiki</a><br/><a href="https://www.youtube.com/channel/UCAxPI1kF894RWXAXLQ6sStA?view_as=subscriber" target="_blank">YouTube</a><br/><a href="https://twitter.com/FelipeHunterfe" target="_blank">Twitter/X</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Tag</TD>
+								<TD></TD>
+							</TR>
+						</TABLE>
+					</div>
+				</div>
+				<div class="descriptiontitle">
+					<H3>Description</H3>
+				</div>
+				<div class="description">
+					<figure><img src="https://img.itch.zone/aW1nLzg3MDg3NTUucG5n/original/L9%2FD2C.png" style="color: inherit; font-size: inherit" loading="lazy"><br></figure>
+<p>In this game you will play with a dinosaur that is the guardian of the blue crystal, your objective will be to recover the other three crystals that were taken by an evil wizard who wants all the power of the crystals. But you are not alone, there is another mage who will help you to recover the crystals you took.</p>
+<p>You will have to go through challenges on the island of dinosaurs having to avoid your dino friends who are desperate without crystals. For this, the good wizard created a potion that makes the dinos fall asleep that will help you on your journey.</p>
+<p><img src="https://img.itch.zone/aW1nLzg3MDg3NjcucG5n/original/hggiOS.png" loading="lazy"><br></p>
+<ul><li><strong>Power-up</strong></li><li>More than <strong>40 levels</strong>.</li><li><strong>4 Bosses</strong>.</li><li>Different <strong>challenges </strong>in each part of the island.</li><li><strong>Gameplay elements</strong>&nbsp;(exploding blocks,&nbsp;<strong>secret items</strong>, new locations).</li><li>Achievements for each level (best score, best time).<br>
+</li><li>B<strong>onus levels</strong>.
+</li><li><strong>Subtitles in Languages</strong>&nbsp;(English, French, Brazilian Portuguese and Spanish)
+</li><li><strong>1080p - 60fps</strong></li></ul>
+<p><br></p>
+<p><img src="https://img.itch.zone/aW1nLzg3MDg3NzIucG5n/original/X0mOCf.png" loading="lazy"></p>
+<p><img src="https://img.itch.zone/aW1nLzg3MDg4MTAucG5n/original/9lpnSj.png" loading="lazy"><br></p>
+<ul><li>A leaf that will make the dino fly.
+</li></ul>
+<ul><li>A glasses that allow the player to see invisible blocks to access new areas.
+</li></ul>
+<ul><li>A bomb to explode special blocks that gave access to other areas and more crystals.
+</li></ul>
+<ul><li>When the player finishes the game and manages to collect all the diamonds and make the best time of each stage he will gain a special power that will make him faster and with the highest jump as well as immortal.
+</li></ul>
+<p><br></p>
+<p><img src="https://img.itch.zone/aW1nLzg3MDg3NzYucG5n/original/AUnSQw.png" loading="lazy"></p>
+<ul><li>Windows 10 ( 32-bit and 64-bit&nbsp;)<br>
+</li><li><strong>Disk space</strong> (<strong>Windows 118mb</strong>)</li><li>512MB VRAM</li><li><strong>2G</strong> of <strong>RAM </strong>(<em>Minimum</em>)</li><li><strong>Keyboard</strong> and <strong>Mouse</strong>.</li></ul>
+<p><br></p>
+<p><br></p>
+<p>Credits:</p>
+<p><a href="https://rottingpixels.itch.io/"></a><a href="https://rottingpixels.itch.io/nature-platformer-tileset">RottingPixels</a>&nbsp;-&nbsp;<a href="https://arks.itch.io/dino-characters" style="font-size: inherit">Arks</a>&nbsp;-&nbsp;<a href="https://kicked-in-teeth.itch.io/emoticons" style="font-size: inherit">Kicked-in-Teeth</a>&nbsp;-&nbsp;<a href="https://ansimuz.itch.io/sideview-fantasy-patreon-collectio" style="font-size: inherit">Ansimuz</a>&nbsp;-&nbsp;<a href="https://alomora.itch.io/" style="font-size: inherit">Alomora</a>&nbsp;-&nbsp;<a href="https://phoenix1291.itch.io/sound-effects-mini-pack1-5" style="font-size: inherit">Swiss Arcade Game Entertainment</a></p>
+<p><a href="https://phoenix1291.itch.io/sound-effects-mini-pack1-5"></a></p>
+<p><a href="https://phoenix1291.itch.io/sound-effects-pack-2">Swiss Arcade Game Entertainment</a><br></p>
+<p>All songs in this game are licensed&nbsp;under&nbsp;<a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow noopener" referrerpolicy="origin">Creative Commons by Attribution 4.0</a></p>
+<p></p>
+<div><div><button itchio="" aria-label="Click to activate YouTube embed" type="button" class="embed_preload youtube_preload" data-embed_code="<iframe width=&quot;500&quot; height=&quot;281&quot; src=&quot;//www.youtube.com/embed/UTt79bOnZec&quot; frameborder=&quot;0&quot; allowfullscreen=&quot;&quot;></iframe>" style="width: 250px; height: 140px; background: url(https://i.ytimg.com/vi/UTt79bOnZec/hqdefault.jpg) 50% 50% no-repeat; background-size: cover"></button></div></div>
+<p><strong>Follow me:&nbsp; &nbsp; &nbsp;</strong><a href="https://www.instagram.com/felipehunter_dev/" target="_blank" style="font-size: inherit" rel="nofollow noopener" referrerpolicy="origin"><strong><em>Instagram</em></strong></a>&nbsp; &nbsp; &nbsp;&nbsp;<a href="https://www.youtube.com/channel/UCAxPI1kF894RWXAXLQ6sStA" target="_blank" style="font-size: inherit" rel="nofollow noopener" referrerpolicy="origin"><strong><em>Youtube</em></strong></a>&nbsp; &nbsp; &nbsp;&nbsp;<a href="https://www.tiktok.com/@felipehunter_dev" target="_blank" style="font-size: inherit" rel="nofollow noopener" referrerpolicy="origin"><em><strong>TikTok</strong></em></a>&nbsp;&nbsp;&nbsp; &nbsp; <a href="https://twitter.com/FelipeHunterfe" target="_blank" rel="nofollow noopener" referrerpolicy="origin"></a><a href="https://twitter.com/FelipeHunterfe" target="_blank" rel="nofollow noopener" referrerpolicy="origin"><strong>Twitter</strong></a><br></p>
+<p><strong><em><strong></strong>Please rate the game!</em></strong></p>
+<p><strong><em>New beta available: gamepad support, new UI, world 1 redesign.</em></strong></p>
+<p><em>For those who paid for the game, you will get a free copy of the new update which will be a brand new game.<br><strong></strong></em></p>
+				</div>
+			</div>
+		</div>
+		<script src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script>
+		<script>
+			const observer = lozad(); // lazy loads elements with default selector as '.lozad'
+			observer.observe();
+		</script>
+	</body>	
+</html>

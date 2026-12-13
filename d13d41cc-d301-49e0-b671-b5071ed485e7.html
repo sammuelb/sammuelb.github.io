@@ -1,0 +1,285 @@
+﻿<!DOCTYPE html>
+<html>
+	<head>
+		<title>soundodger+</title>
+		<meta name="viewport" content="width=device-width, initial-scale=0.55">
+		<style>
+body {
+  background: #24282f;                                /* main background color in case of no image */
+  font-family: 'Arial';                               /* font arial which should be readable */
+  Height:100%;                                        /* set width to 100% also needed for background */
+  margin:0px;                                         /* hide any margins */
+  background-size: cover;                             /* size background image without distortion along width and height */
+  background-repeat: no-repeat;                       /* no background repeat */
+  Background-attachment:fixed;                        /* needed to make background image behave properly */
+  overflow-y:hidden;                                  /* no normal overflow, only our containers (details & description) will overflow or have scrollbar * /
+}
+ 
+html {
+  height:100%;                                        /* need to set this to 100% to make the background behave propertly */
+}
+
+.title h2 {
+  padding-left: 25px;                                 /* left padding */
+  color: #ccc;                                        /* text color */
+  margin: 0;                                          /* no margins */
+  background-color: black;                            /* black background */
+  vertical-align: middle;                             /* align vertical middle */
+}
+
+.title img {
+	vertical-align: middle;                           /* images in title aligned vertical middle */
+}
+
+.title {
+	width: 100%;                                      /* title container width 100% */
+	grid-column: 1 / span 3;                          /* column 1 but spans 3 */
+    grid-row: 1;                                      /* row 1 */
+
+}
+.cards {                                              /* empty not used here */
+}
+
+.card {
+	display: grid;                                    /* container which is the grid */
+	grid-template-columns: min-content;               /* size columns to minimum content */
+	grid-template-rows: min-content min-content;      /* size rows to minimum content */
+	height: 100vh;                                    /* 100% viewport height */
+}
+
+.detailstitle{
+  grid-column: 1;                                     /* 1st column */
+  grid-row: 2;                                        /* 2nd row */
+  width: 350px;                                       /* fixed width set to same size as details */
+  padding-left: 10px;                                 /* some padding left */
+  padding-right: 10px;                                /* some padding right */
+}
+
+.details {
+  padding-left: 10px;                                 /* some padding left */
+  padding-right: 10px;                                /* some padding right */
+  color: #ccc;
+  grid-column: 1;                                      /* 1st column */
+  grid-row: 3;                                         /* 3rd row of grid */
+  width: 350px;                                        /* fixed width of details */
+  overflow-y: auto;                                     /* add vertical scrollbar if needed */
+  overflow-x:hidden;                                   /* don't overflow on x axis (no horz scrollbar) */
+ }
+ 
+.detailstitle h3,
+.descriptiontitle h3 {
+	border-bottom: 1px solid #ccc;                     /* titles of description details should have line under it */
+	padding: 5px;                                      /* add some padding */
+	color: #ccc;                                       /* text color of the titles */
+}
+
+.detailstable th, td {
+  border: 0px;                                         /* no borders on td, th elements */
+  color: #ccc;                                         /* details table text color */
+}
+
+.detailstable td {
+  text-align: left;                                    /* align text left */
+  vertical-align: top;                                 /* align top */
+}
+
+.detailstable {
+  width: 100%;                                         /* set to full width of details */
+  padding: 5px;                                        /* add some padding */
+}
+
+.details img {
+	max-width: 100%;                                   /* make sure images don't overflow in width on details */
+}
+
+.descriptiontitle {
+	grid-column: 2;                                    /* column 2 of grid */
+	grid-row: 2;                                       /* row 2 of grid */
+	padding-left: 10px;                                /* some padding left */
+	padding-right: 10px;                               /* some padding right */
+}
+
+
+.description {
+	color: #ccc;                                       /* text color */
+	grid-column: 2;                                    /* 2nd column of grid */
+	grid-row: 3;                                       /* 3rd row of grid */
+	overflow-y: auto;                                  /* overflow-y automatic (for adding scrollbar) */
+	overflow-x:hidden;                                 /* prevent horizontal scrollbar */
+	padding-left: 10px;                                /* some padding left */
+	padding-right: 10px;                               /* some padding right */
+}
+
+.description img {
+	max-width: 100%;                                   /* make sure images don't overflow in width to prevent scrollbars */
+}
+
+
+.MenuButton {
+  border: none;                                        /* Remove borders */
+  outline: none;                                       /* Remove outline */
+  background-color: #888;                              /* Set a background color */
+  color: #000;                                         /* Text color */
+  padding: 5px;                                        /* Some padding */
+  border-radius: 4px;                                  /* Rounded corners, border */
+  font-size: 20px;                                     /* Increase font size */
+  cursor:pointer;                                         /* Add a mouse pointer on hover */
+  margin-right: 20px;                                  /* to have some space on right side before next element */
+  -webkit-appearance: button;
+  -moz-appearance: button;
+  appearance: button;
+  text-decoration: none;
+}
+
+.MenuButton:hover {
+  background-color: #777;                              /* Add a dark-grey background on hover */
+  color: #CCC;                                         /* Text color */
+}
+
+a {
+ text-decoration: none;                                /* no text underline in links */
+}
+a:link {
+  color: #CCC;                                         /* unvisited link color */
+}
+a:visited {
+  color: #CCC;                                         /* visited link color */
+}
+a:hover {
+  color: #EEE;                                         /* mouse over link color */
+  text-decoration: underline;                          /* add text underline in links when mouse over */
+}
+a:active {
+  color: #CCC;                                         /* selected link color */
+}
+
+                                                       /* scrollbars W3C standard that is currently Firefox-only */
+* {
+  scrollbar-width: thin;                               /* small width */
+  scrollbar-color: #888 transparent;                   /* trackbar color + transparant background */
+}
+
+                                                       /* scrollbars on Chrome/Edge/Safari */
+*::-webkit-scrollbar {
+  width: 12px;                                         /* small width */
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;                             /* background color track */
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #AAA;                              /* background */
+  border-radius: 20px;                                 /* rounded corner, border */
+  border: 3px solid #888;                              /* add the border */
+}
+
+		</style>
+	</head>
+	<body style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.52), rgba(0,0,0,0.73)), url('d13d41cc-d301-49e0-b671-b5071ed485e7/87112adb-a52c-424f-92e7-d1175a214f40.png');">
+		<div class="cards">
+			<div class="card">
+				<div class="title">
+					<h2><button onclick="window.history.back()" class="MenuButton">Back</button><img Height="48" class="lozad" data-src="d13d41cc-d301-49e0-b671-b5071ed485e7/3a53a725-ec06-42e8-900e-261e11e0022c.ico"/> soundodger+</h2>
+				</div>
+				<div class="detailstitle">
+				<H3>Details</H3>
+				</div>
+				<div class="details">
+					<div style="overflow: auto;">
+						<TABLE class="detailstable">
+							<col style="width:50%" />
+							<col style="width:50%" />
+							<TR>
+								<TD style="text-align:center" Colspan="2"><img Height="175" class="lozad" data-src="d13d41cc-d301-49e0-b671-b5071ed485e7/87501400-d69c-4854-b03b-cfc49f17c98c.png"/></TD>
+							</TR>
+							<TR>
+								<TD>Playtime</TD>
+								<TD>Not Played</TD>
+							</TR>
+							<TR>
+								<TD>Last Activity</TD>
+								<TD><a href="default%20combobox%20quicklinks_lastactivity_descending_name_ascending.html#quicklink-Never">Never</a> </TD>
+							</TR>
+							<TR>
+								<TD>Added</TD>
+								<TD><a href="default%20combobox%20quicklinks_added_descending_name_ascending.html#quicklink-12/13/2026">12/13/2026</a> 11:24:40</TD>
+							</TR>
+							<TR>
+								<TD>Modified</TD>
+								<TD><a href="default%20combobox%20quicklinks_modified_descending_name_ascending.html#quicklink-12/13/2026">12/13/2026</a> 11:37:53</TD>
+							</TR>
+							<TR>
+								<TD>Completion Status</TD>
+								<TD><a href="index.html#quicklink-Not Played">Not Played</a></TD>
+							</TR>
+							<TR>
+								<TD>Library</TD>
+								<TD><a href="default_library_ascending_name_ascending.html#quicklink-Itch.io">Itch.io</a></TD>
+							</TR>
+							<TR>
+								<TD>Source</TD>
+								<TD><a href="default_source_ascending_name_ascending.html#quicklink-itch.io">itch.io</a></TD>
+							</TR>
+							<TR>
+								<TD>Platform</TD>
+								<TD><a href="default_platform_ascending_name_ascending.html#quicklink-PC (Windows)">PC (Windows)</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Release Date</TD>
+								<TD><a href="default%20combobox%20quicklinks_releasedate_descending_name_ascending.html#quicklink-1/24/2018">1/24/2018</a> </TD>
+							</TR>
+							<TR>
+								<TD>Community Score</TD>
+								<TD><a href="default%20combobox%20quicklinks_communityscore_descending_name_ascending.html#quicklink-85">85</a></TD>
+							</TR>
+							<TR>
+								<TD>Critic Score</TD>
+								<TD><a href="default%20combobox%20quicklinks_criticscore_descending_name_ascending.html#quicklink-78">78</a></TD>
+							</TR>
+							<TR>
+								<TD>User Score</TD>
+								<TD><a href="#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>Genre</TD>
+								<TD><a href="default%20combobox%20quicklinks_genre_ascending_name_ascending.html#quicklink-Action">Action</a><br/><a href="default%20combobox%20quicklinks_genre_ascending_name_ascending.html#quicklink-Casual">Casual</a><br/><a href="default%20combobox%20quicklinks_genre_ascending_name_ascending.html#quicklink-Indie">Indie</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Developer</TD>
+								<TD><a href="default%20combobox%20quicklinks_developer_ascending_name_ascending.html#quicklink-onemrbean">onemrbean</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Publisher</TD>
+								<TD><a href="default%20combobox%20quicklinks_publisher_ascending_name_ascending.html#quicklink-Studio Bean">Studio Bean</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Feature</TD>
+								<TD><a href="default%20combobox%20quicklinks_feature_ascending_name_ascending.html#quicklink-Achievements">Achievements</a><br/><a href="default%20combobox%20quicklinks_feature_ascending_name_ascending.html#quicklink-Family Sharing">Family Sharing</a><br/><a href="default%20combobox%20quicklinks_feature_ascending_name_ascending.html#quicklink-Full Controller Support">Full Controller Support</a><br/><a href="default%20combobox%20quicklinks_feature_ascending_name_ascending.html#quicklink-Includes Level Editor">Includes Level Editor</a><br/><a href="default%20combobox%20quicklinks_feature_ascending_name_ascending.html#quicklink-Remote Play On TV">Remote Play On TV</a><br/><a href="default%20combobox%20quicklinks_feature_ascending_name_ascending.html#quicklink-Remote Play Together">Remote Play Together</a><br/><a href="default%20combobox%20quicklinks_feature_ascending_name_ascending.html#quicklink-Single-Player">Single-Player</a><br/><a href="default%20combobox%20quicklinks_feature_ascending_name_ascending.html#quicklink-Stats">Stats</a><br/><a href="default%20combobox%20quicklinks_feature_ascending_name_ascending.html#quicklink-Trading Cards">Trading Cards</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Links</TD>
+								<TD><a href="https://onemrbean.itch.io/soundodger" target="_blank">Store Page</a><br/><a href="http://pcgamingwiki.com/w/index.php?search=soundodger+" target="_blank">PCGamingWiki</a><br/><a href="http://store.steampowered.com/app/247140/Soundodger/" target="_blank">Steam</a><br/><a href="http://soundodger.com/" target="_blank">Homepage</a><br/><a href="https://discordapp.com/invite/soundodger" target="_blank">Discord</a><br/><a href="http://soundodger-community.com/" target="_blank">Community Levels</a><br/><a href="https://www.reddit.com/r/soundodger/" target="_blank">Subreddit</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Tag</TD>
+								<TD></TD>
+							</TR>
+						</TABLE>
+					</div>
+				</div>
+				<div class="descriptiontitle">
+					<H3>Description</H3>
+				</div>
+				<div class="description">
+					Soundodger+ combines the twitchiness of bullet hell shooters with the sonic thrills of rhythm games to create a wholly unique experience. Take on multiple difficulties for virtually every track, each level hand-choreographed to sync to the music every time. Push your skills even further to collect the hidden hearts for some extra insurance against tougher sections. Carry them all the way to the end to unlock extra tracks and modes. And when you've mastered everything there is to dodge, craft your own masterpiece in the Level Editor or check out the hundreds of community levels made over the last decade to see what it really means to play an "impossible" level.<br><br><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/ead43dc1bc634d80aceeeb1b15c4f050.poster.avif?t=1719713949"></span><h2 class="bb_tag">Key Features</h2><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Weave your way through the beauty and challenge of levels choreographed to <strong>over 20 tracks</strong><br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Keep the party going with <strong>over 30 additional DLC levels</strong> (included in game)<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Artists include celebrated game musicians <strong>Disasterpeace</strong> (FEZ, Runner2), <strong>Danny Baranowsky</strong> (The Binding of Isaac, Crypt of the Necrodancer), <strong>Austin Wintory</strong> (Journey, The Banner Saga), and many others<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Jump right into the action with <strong>Auto-Gen</strong> to instantly play a level based on your own music<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Flex those creative muscles in the robust <strong>Level Editor</strong> to hand-craft the level of your dreams<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Take a breather with your <strong>Slo-Mo power</strong>, or play in <strong>Zen mode</strong> where the points don't matter<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Stay locked in and never interrupt the music with <strong>Smooth Listening mode</strong><br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Move at your own speed with <strong>mouse controls</strong>, or try your hand at keyboard/controller for an unintentional difficulty spike<br><br><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/2143a81172213ccd85098d5c10c4dd03.poster.avif?t=1719713949"></span><h2 class="bb_tag">Full Track List (Main Game)</h2><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Anoctave - Frog of Lore<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Austin Wintory - Lost Age<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Bean - Senioritis<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Bean - Sixteen &amp; Dangerous<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Bean - Solvalou<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Bill Kiley - Foxtail Socks<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Bill Kiley - Glowing Cubes<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Bill Kiley - Rake Leaves Into Piles<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Bill Kiley - Ye Olde Future<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Chelsea Howe - A Walk In The Park<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> D.WIGHT - Outside Wars<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> D.WIGHT - Waves From Nothing<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Danny Baranowsky - Kirkhope<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Delasaurus - Fields &amp; Reaches<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Disasterpeace - Daisy Wheel<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Ghost Kollective - Dummy (Radio Edit)<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Lifeformed - Chloroplast Skin<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Lifeformed - Forgotten Tea<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Louis Gorenfeld - MIDI Murder Box<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Mike Forst - I Do, What I Want<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Mike Forst - Katapult<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> North Base - Overdose<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Sonic - Distant Stars<br><br><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/1a7e90d2108b8da5d5efbdcfa8ba6f96.poster.avif?t=1719713949"></span><br><br>The following DLC levels can be found in <strong>user levels &gt; DLC</strong><h2 class="bb_tag">DLC 1</h2><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Bean - Shibuya<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Ben Prunty - Crispy Static<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Chipzel - Tokyo Skies<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Doseone - Samurai Gunn (Title)<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Eirik Suhrke - Menu (Super Crate Box)<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Jukio Kallio - Nuclear Throne (Theme)<h2 class="bb_tag">DLC 2</h2><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> A_Rival - Venus<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Constrobuz - HP Restored<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Popskyy - Samurai<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Sferro &amp; Tommy - Rapture (Rex Ronan Remix)<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Tommy - Nocturnal Wanderings<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> trash80 - missing_you<h2 class="bb_tag">DLC 3</h2><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> ambinate - Bloom<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Bean - Stroke of Misfortune<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> CHRISTINE - Gonna Fear Now<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Circuit Bent - Tonic<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Dan Salvato - Spellslave<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Disasterpeace - Forgotten<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Ghost Kollective (ft Snowflake) - Waking Me Softly<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> grogle - After All ft. Megurine Luka<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Hinkik - Time Leaper<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Kevin MacLeod - Exit the Premises<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Lifeformed - 9-bit Expedition<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Lifeformed - A Safe Place to Sleep<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> lo tag blanco - slumlord<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> MakeAcid - Voltage<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Sawtooth - Carcinogens<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Tabrill, Domonic - Cold Pill<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> The Kyoto Connection - Hachiko (The Faithful Dog)<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Wolfgun - Galaxian (Starfighter)<br><span class="bb_img_ctn"><img class="bb_img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/6230d45ed801506e36ccace3d745686b.webp?t=1719713949"></span> Xtrullor - Zelda II: Palace Theme (Xtrullor remix)<br><br><span class="bb_img_ctn"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247140/extras/df91a342bf780e12016b584a444580cf.poster.avif?t=1719713949"></span>
+				</div>
+			</div>
+		</div>
+		<script src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script>
+		<script>
+			const observer = lozad(); // lazy loads elements with default selector as '.lozad'
+			observer.observe();
+		</script>
+	</body>	
+</html>

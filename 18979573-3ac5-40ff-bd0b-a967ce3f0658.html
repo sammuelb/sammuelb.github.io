@@ -1,0 +1,302 @@
+﻿<!DOCTYPE html>
+<html>
+	<head>
+		<title>Mech_Romancer Charity Bundle 2</title>
+		<meta name="viewport" content="width=device-width, initial-scale=0.55">
+		<style>
+body {
+  background: #24282f;                                /* main background color in case of no image */
+  font-family: 'Arial';                               /* font arial which should be readable */
+  Height:100%;                                        /* set width to 100% also needed for background */
+  margin:0px;                                         /* hide any margins */
+  background-size: cover;                             /* size background image without distortion along width and height */
+  background-repeat: no-repeat;                       /* no background repeat */
+  Background-attachment:fixed;                        /* needed to make background image behave properly */
+  overflow-y:hidden;                                  /* no normal overflow, only our containers (details & description) will overflow or have scrollbar * /
+}
+ 
+html {
+  height:100%;                                        /* need to set this to 100% to make the background behave propertly */
+}
+
+.title h2 {
+  padding-left: 25px;                                 /* left padding */
+  color: #ccc;                                        /* text color */
+  margin: 0;                                          /* no margins */
+  background-color: black;                            /* black background */
+  vertical-align: middle;                             /* align vertical middle */
+}
+
+.title img {
+	vertical-align: middle;                           /* images in title aligned vertical middle */
+}
+
+.title {
+	width: 100%;                                      /* title container width 100% */
+	grid-column: 1 / span 3;                          /* column 1 but spans 3 */
+    grid-row: 1;                                      /* row 1 */
+
+}
+.cards {                                              /* empty not used here */
+}
+
+.card {
+	display: grid;                                    /* container which is the grid */
+	grid-template-columns: min-content;               /* size columns to minimum content */
+	grid-template-rows: min-content min-content;      /* size rows to minimum content */
+	height: 100vh;                                    /* 100% viewport height */
+}
+
+.detailstitle{
+  grid-column: 1;                                     /* 1st column */
+  grid-row: 2;                                        /* 2nd row */
+  width: 350px;                                       /* fixed width set to same size as details */
+  padding-left: 10px;                                 /* some padding left */
+  padding-right: 10px;                                /* some padding right */
+}
+
+.details {
+  padding-left: 10px;                                 /* some padding left */
+  padding-right: 10px;                                /* some padding right */
+  color: #ccc;
+  grid-column: 1;                                      /* 1st column */
+  grid-row: 3;                                         /* 3rd row of grid */
+  width: 350px;                                        /* fixed width of details */
+  overflow-y: auto;                                     /* add vertical scrollbar if needed */
+  overflow-x:hidden;                                   /* don't overflow on x axis (no horz scrollbar) */
+ }
+ 
+.detailstitle h3,
+.descriptiontitle h3 {
+	border-bottom: 1px solid #ccc;                     /* titles of description details should have line under it */
+	padding: 5px;                                      /* add some padding */
+	color: #ccc;                                       /* text color of the titles */
+}
+
+.detailstable th, td {
+  border: 0px;                                         /* no borders on td, th elements */
+  color: #ccc;                                         /* details table text color */
+}
+
+.detailstable td {
+  text-align: left;                                    /* align text left */
+  vertical-align: top;                                 /* align top */
+}
+
+.detailstable {
+  width: 100%;                                         /* set to full width of details */
+  padding: 5px;                                        /* add some padding */
+}
+
+.details img {
+	max-width: 100%;                                   /* make sure images don't overflow in width on details */
+}
+
+.descriptiontitle {
+	grid-column: 2;                                    /* column 2 of grid */
+	grid-row: 2;                                       /* row 2 of grid */
+	padding-left: 10px;                                /* some padding left */
+	padding-right: 10px;                               /* some padding right */
+}
+
+
+.description {
+	color: #ccc;                                       /* text color */
+	grid-column: 2;                                    /* 2nd column of grid */
+	grid-row: 3;                                       /* 3rd row of grid */
+	overflow-y: auto;                                  /* overflow-y automatic (for adding scrollbar) */
+	overflow-x:hidden;                                 /* prevent horizontal scrollbar */
+	padding-left: 10px;                                /* some padding left */
+	padding-right: 10px;                               /* some padding right */
+}
+
+.description img {
+	max-width: 100%;                                   /* make sure images don't overflow in width to prevent scrollbars */
+}
+
+
+.MenuButton {
+  border: none;                                        /* Remove borders */
+  outline: none;                                       /* Remove outline */
+  background-color: #888;                              /* Set a background color */
+  color: #000;                                         /* Text color */
+  padding: 5px;                                        /* Some padding */
+  border-radius: 4px;                                  /* Rounded corners, border */
+  font-size: 20px;                                     /* Increase font size */
+  cursor:pointer;                                         /* Add a mouse pointer on hover */
+  margin-right: 20px;                                  /* to have some space on right side before next element */
+  -webkit-appearance: button;
+  -moz-appearance: button;
+  appearance: button;
+  text-decoration: none;
+}
+
+.MenuButton:hover {
+  background-color: #777;                              /* Add a dark-grey background on hover */
+  color: #CCC;                                         /* Text color */
+}
+
+a {
+ text-decoration: none;                                /* no text underline in links */
+}
+a:link {
+  color: #CCC;                                         /* unvisited link color */
+}
+a:visited {
+  color: #CCC;                                         /* visited link color */
+}
+a:hover {
+  color: #EEE;                                         /* mouse over link color */
+  text-decoration: underline;                          /* add text underline in links when mouse over */
+}
+a:active {
+  color: #CCC;                                         /* selected link color */
+}
+
+                                                       /* scrollbars W3C standard that is currently Firefox-only */
+* {
+  scrollbar-width: thin;                               /* small width */
+  scrollbar-color: #888 transparent;                   /* trackbar color + transparant background */
+}
+
+                                                       /* scrollbars on Chrome/Edge/Safari */
+*::-webkit-scrollbar {
+  width: 12px;                                         /* small width */
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;                             /* background color track */
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #AAA;                              /* background */
+  border-radius: 20px;                                 /* rounded corner, border */
+  border: 3px solid #888;                              /* add the border */
+}
+
+		</style>
+	</head>
+	<body style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.52), rgba(0,0,0,0.73)), url('');">
+		<div class="cards">
+			<div class="card">
+				<div class="title">
+					<h2><button onclick="window.history.back()" class="MenuButton">Back</button><img Height="48" class="lozad" data-src="18979573-3ac5-40ff-bd0b-a967ce3f0658/0dac89a7-9d18-42bd-a1cb-30946e016a70.png"/> Mech_Romancer Charity Bundle 2</h2>
+				</div>
+				<div class="detailstitle">
+				<H3>Details</H3>
+				</div>
+				<div class="details">
+					<div style="overflow: auto;">
+						<TABLE class="detailstable">
+							<col style="width:50%" />
+							<col style="width:50%" />
+							<TR>
+								<TD style="text-align:center" Colspan="2"><img Height="175" class="lozad" data-src="18979573-3ac5-40ff-bd0b-a967ce3f0658/bfda8da8-514f-4e33-9357-65f8ef75d890.png"/></TD>
+							</TR>
+							<TR>
+								<TD>Playtime</TD>
+								<TD>Not Played</TD>
+							</TR>
+							<TR>
+								<TD>Last Activity</TD>
+								<TD><a href="default%20combobox%20quicklinks_lastactivity_descending_name_ascending.html#quicklink-Never">Never</a> </TD>
+							</TR>
+							<TR>
+								<TD>Added</TD>
+								<TD><a href="default%20combobox%20quicklinks_added_descending_name_ascending.html#quicklink-12/13/2026">12/13/2026</a> 11:24:25</TD>
+							</TR>
+							<TR>
+								<TD>Modified</TD>
+								<TD><a href="default%20combobox%20quicklinks_modified_descending_name_ascending.html#quicklink-12/13/2026">12/13/2026</a> 11:26:52</TD>
+							</TR>
+							<TR>
+								<TD>Completion Status</TD>
+								<TD><a href="index.html#quicklink-Not Played">Not Played</a></TD>
+							</TR>
+							<TR>
+								<TD>Library</TD>
+								<TD><a href="default_library_ascending_name_ascending.html#quicklink-Itch.io">Itch.io</a></TD>
+							</TR>
+							<TR>
+								<TD>Source</TD>
+								<TD><a href="default_source_ascending_name_ascending.html#quicklink-itch.io">itch.io</a></TD>
+							</TR>
+							<TR>
+								<TD>Platform</TD>
+								<TD><a href="default_platform_ascending_name_ascending.html#quicklink-PC (Windows)">PC (Windows)</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Release Date</TD>
+								<TD><a href="default%20combobox%20quicklinks_releasedate_descending_name_ascending.html#quicklink-10/6/2018">10/6/2018</a> </TD>
+							</TR>
+							<TR>
+								<TD>Community Score</TD>
+								<TD><a href="default%20combobox%20quicklinks_communityscore_descending_name_ascending.html#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>Critic Score</TD>
+								<TD><a href="default%20combobox%20quicklinks_criticscore_descending_name_ascending.html#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>User Score</TD>
+								<TD><a href="#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>Genre</TD>
+								<TD></TD>
+							</TR>
+							<TR>
+								<TD>Developer</TD>
+								<TD><a href="default%20combobox%20quicklinks_developer_ascending_name_ascending.html#quicklink-Kiaayo">Kiaayo</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Publisher</TD>
+								<TD></TD>
+							</TR>
+							<TR>
+								<TD>Feature</TD>
+								<TD></TD>
+							</TR>
+							<TR>
+								<TD>Links</TD>
+								<TD><a href="https://kiaayomahkwa.itch.io/mech-romancer-charity-bundle-2" target="_blank">Store Page</a><br/><a href="http://pcgamingwiki.com/w/index.php?search=Mech_Romancer Charity Bundle 2" target="_blank">PCGamingWiki</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Tag</TD>
+								<TD><a href="#quicklink-[EMT] Logo Missing">[EMT] Logo Missing</a><br/></TD>
+							</TR>
+						</TABLE>
+					</div>
+				</div>
+				<div class="descriptiontitle">
+					<H3>Description</H3>
+				</div>
+				<div class="description">
+					<h1>Date a robot, donate to the Trevor Project!</h1>
+<p>To celebrate the 1 year anniversary of&nbsp;<a href="https://silentman.itch.io/mech-romancer" target="_blank">Mech_Romancer, A Trans-humanist Dating Sim</a>, I'm now offering this special charity bundle, featuring both Windows and Mac version of the game, plus 3 original wallpapers of the game's mecha in both landscape and portrait&nbsp;by the game's original artist,&nbsp;<a href="https://twitter.com/artsyrobo" target="_blank" referrerpolicy="origin" rel="nofollow noopener">Artsy Robo</a>, plus an <strong>EXTRA SPECIAL BONUS</strong> wallpaper by <a href="https://twitter.com/cartoolution" target="_blank" referrerpolicy="origin" rel="nofollow noopener">Vichel Lim</a>!<br><br><del>100% (minus Itch.io's cut)&nbsp;of what you decide to&nbsp;pay will be donated to the&nbsp;<a href="https://www.thetrevorproject.org/" target="_blank" referrerpolicy="origin" rel="nofollow noopener">Trevor Project</a>, a 4-star non-profit organization that provides a suicide hotline to LGBT+ youth in America. Are you or someone you know in danger? Call&nbsp;<a referrerpolicy="origin" rel="nofollow noopener">1-866-488-7386</a>&nbsp;for help.</del></p>
+<p>Interested in the game, but don't have any money to spare?&nbsp;<a href="https://silentman.itch.io/mech-romancer" target="_blank">Download the game by itself here.</a><br>Interested in donating less than $5? <a href="https://silentman.itch.io/mech-romancer-charity-bundle-1" target="_blank">Buy Charity Bundle 1 here.</a></p>
+<h2>The only thing standing between humanity and destruction is you, and the relationships that you forge.</h2>
+<p>Mech_romancer is a dating sim starring you, an out-of-sorts mech pilot who must create a bond with JEET, an experimental learning AI implanted into your robot. Train them, teach them how to perform under pressure, and form a special bond that can never be broken in order to save Earth!</p>
+<p><strong>!NEW 10/18!</strong></p>
+<p>Mech_Romancer is now PWYW. You don't have to pay a cent, but 100% (minus Itch.io's cut)&nbsp;of what you DO pay will be donated to the <a href="https://www.thetrevorproject.org/" target="_blank" referrerpolicy="origin" rel="nofollow noopener">Trevor Project</a>, a 4-star non-profit organization that provides a suicide hotline to LGBT+ youth in America. Are you or someone you know in danger? Call&nbsp;<a referrerpolicy="origin" rel="nofollow noopener">1-866-488-7386</a>&nbsp;for help.</p>
+<p></p>
+<p><strong>2/24<br></strong></p>
+<p><strong></strong>In preparation for my next release, I have made my last donation in the name of this project, bringing the grand total donated to the Trevor Project to $305.30 over the last 5 and a half years. Any more money made on either of the charity bundles will instead be saved for the next charity project I do. I'm leaving their pages up for the people who have purchased them already.</p>
+<p></p>
+<p>Featuring:</p>
+<ul><li>More words than both Final Fantasy III for the Famicom and the original Resident Evil!</li><li>4 main endings and&nbsp;<em><del>a certain number</del></em><em><del>&nbsp;of</del></em>&nbsp;secret endings!</li><li>Art by&nbsp;<a href="https://twitter.com/nebularobo" target="_blank" referrerpolicy="origin" rel="nofollow noopener">@nebularobo</a>!</li><li>Unobtrusive yet flexible gender and sexuality options!</li></ul>
+<p>Credits:</p>
+<ul><li>Writing, story, and characters by&nbsp;<a href="https://twitter.com/Silentman0" target="_blank" referrerpolicy="origin" rel="nofollow noopener">Silentman</a></li><li>Character design, mechanical design, and art by&nbsp;<a href="https://twitter.com/artsyrobo" target="_blank" referrerpolicy="origin" rel="nofollow noopener">@artsyrobo</a></li><li>Inspiration and title by&nbsp;<a href="https://twitter.com/WoolieWoolz" target="_blank" referrerpolicy="origin" rel="nofollow noopener">Woolie Madden</a>&nbsp;and&nbsp;<a href="https://twitter.com/MattMcMuscles" target="_blank" referrerpolicy="origin" rel="nofollow noopener">Matt McMuscles</a><a href="https://twitter.com/2BFOfficial" referrerpolicy="origin" rel="nofollow noopener"></a></li><li>Additional testing by Ian Bohannon and&nbsp;<a href="https://twitter.com/SammyTheOG" target="_blank" referrerpolicy="origin" rel="nofollow noopener">Sammy</a></li><li>Music taken from&nbsp;<a href="https://tabletopaudio.com/" target="_blank" referrerpolicy="origin" rel="nofollow noopener">https://tabletopaudio.com/</a></li><li>Backgrounds and sound effects edited and adapted from various sources.</li><li>Programmed using Tyranobuilder.</li></ul>
+<p>Know bugs:</p>
+<ul><li>There seems to be a bug with Q.Loading. Use the normal save/load system when necessary.</li></ul>
+<p><br></p>
+				</div>
+			</div>
+		</div>
+		<script src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script>
+		<script>
+			const observer = lozad(); // lazy loads elements with default selector as '.lozad'
+			observer.observe();
+		</script>
+	</body>	
+</html>
